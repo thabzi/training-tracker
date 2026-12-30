@@ -1,0 +1,45 @@
+// Training plan data. a = sets in weeks 1-2, b = sets from week 3.
+window.PLAN = {
+  banner: "Right pinky: keep it off every handle and bar. Use straps on pulls. Stop any exercise that makes the finger throb, swell or hurt.",
+  schedule: { 1: "lowerA", 2: "chestBackA", 3: "cardio", 4: "lowerB", 5: "chestBackB", 6: "cardio", 0: "rest" },
+  days: {
+    lowerA: { title: "Mon: Lower A", exercises: [
+      { name: "Leg press", a: 3, b: 4, reps: "10-12", hint: "Start where 12 reps leave 3 in reserve" },
+      { name: "Smith squat", a: 3, b: 4, reps: "10-12", hint: "Start 50 kg total (30 kg plates + 20 kg bar). Pinky off the bar" },
+      { name: "Leg curl", a: 3, b: 3, reps: "10-12", hint: "Start 42 kg" },
+      { name: "Calf raise", a: 3, b: 3, reps: "12-15", hint: "" },
+      { name: "Trunk circuit", a: 2, b: 3, rounds: true, hint: "Plank 40 s, reverse crunch 12-15, knee raise 10-15, dead bug 10 per side, ab machine 15 (45 kg)" },
+    ] },
+    chestBackA: { title: "Tue: Chest + Back", exercises: [
+      { name: "Machine chest press", a: 3, b: 4, reps: "10-12", hint: "Start 24 kg. Pinky off the handle" },
+      { name: "Chest-supported row", a: 3, b: 4, reps: "10-12", hint: "Use a strap on the right hand" },
+      { name: "Incline press", a: 3, b: 3, reps: "10-12", hint: "Dumbbell start 8 kg per hand, neutral grip" },
+      { name: "Lat pulldown", a: 3, b: 3, reps: "10-12", hint: "Use straps, pinky off" },
+      { name: "Cable or pec-deck fly", a: 3, b: 3, reps: "12-15", hint: "Aim for 7-8 kg per side. Strap loop, no pinky grip" },
+      { name: "Lateral raise", a: 2, b: 3, reps: "12-15", hint: "4-6 kg. Thumb and three fingers, pinky stays in the splint" },
+      { name: "Triceps pushdown", a: 2, b: 3, reps: "12-15", hint: "Rope or wrist cuff, pinky off" },
+      { name: "Trunk circuit", a: 2, b: 2, rounds: true, hint: "Plank 40 s, reverse crunch, knee raise, dead bug, ab machine" },
+    ] },
+    lowerB: { title: "Thu: Lower B", exercises: [
+      { name: "Romanian deadlift", a: 3, b: 4, reps: "8-10", hint: "Light. Hooks or straps" },
+      { name: "Hip thrust", a: 3, b: 4, reps: "8-12", hint: "" },
+      { name: "Leg press (feet high)", a: 3, b: 3, reps: "10-12", hint: "Feet high and wide" },
+      { name: "Lying leg curl", a: 3, b: 3, reps: "10-12", hint: "" },
+      { name: "Back extension", a: 2, b: 3, reps: "12-15", hint: "Arms crossed on chest" },
+      { name: "Trunk circuit", a: 2, b: 3, rounds: true, hint: "Plank 40 s, reverse crunch, knee raise, dead bug, ab machine" },
+    ] },
+    chestBackB: { title: "Fri: Chest + Back", exercises: [
+      { name: "Machine chest press (Fri)", a: 3, b: 4, reps: "10-12", hint: "Or Smith incline press. Pinky off" },
+      { name: "Machine row", a: 3, b: 4, reps: "10-12", hint: "Different handle position. Straps" },
+      { name: "Neutral-grip lat pulldown", a: 3, b: 3, reps: "10-12", hint: "Straps" },
+      { name: "Push-up (fists or plates)", a: 3, b: 3, reps: "to 2 short of failure", hint: "Never on the splinted finger" },
+      { name: "Cable row", a: 2, b: 3, reps: "12-15", hint: "Strap on the right hand" },
+      { name: "Lateral raise (Fri)", a: 2, b: 3, reps: "12-15", hint: "4-6 kg" },
+      { name: "Triceps pushdown (Fri)", a: 2, b: 3, reps: "12-15", hint: "Rope or wrist cuff" },
+      { name: "Trunk circuit", a: 2, b: 2, rounds: true, hint: "Plank 40 s, reverse crunch, knee raise, dead bug, ab machine" },
+    ] },
+    cardio: { title: "Easy cardio", cardio: true, exercises: [] },
+    rest: { title: "Rest day", rest: true, exercises: [] },
+  },
+  cardioTypes: ["Bike", "Treadmill incline walk", "Treadmill run-walk", "Rower", "Cross-trainer", "Walk"],
+};
