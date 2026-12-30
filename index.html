@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="theme-color" content="#0b3d5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Training Tracker</title>
+</head>
+<body>
+<header class="top">
+  <h1>Training</h1>
+  <div class="timer"><span id="timerLabel">Rest timer</span>
+    <button data-rest="90">90s</button><button data-rest="120">2m</button><button id="timerStop" hidden>Stop</button></div>
+</header>
+<main id="main"></main>
+<nav class="tabs">
+  <button class="tab on" data-tab="train">Train</button>
+  <button class="tab" data-tab="weight">Weight</button>
+  <button class="tab" data-tab="history">History</button>
+</nav>
+<script src="logic.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
