@@ -1,4 +1,4 @@
-const CACHE = "training-v2";
+const CACHE = "training-v3";
 const FILES = ["./", "index.html", "style.css", "logic.js", "plan.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   // Cache each file on its own so one missing file (for example an icon) does not break the install.

@@ -1,0 +1,207 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Training Tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Training plan
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:training-1@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20261230T084500
+DTEND:20261230T085000
+RRULE:FREQ=DAILY
+SUMMARY:Weigh in
+DESCRIPTION:Weigh in: first thing\, after the bathroom\, before eating or
+  drinking. Log it in the Training app (Weight tab).
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0S
+DESCRIPTION:Weigh in: first thing\, after the bathroom\, before eating or
+  drinking. Log it in the Training app (Weight tab).
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-2@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20261228T170000
+DTEND:20261228T180000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Gym 17:00 - Lower A
+DESCRIPTION:Today: Lower A\n- Leg press: 3-4 sets x 10-12 (Start where 12
+  reps leave 3 in reserve)\n- Smith squat: 3-4 sets x 10-12 (Start 50 kg 
+ total (30 kg plates + 20 kg bar). Pinky off the bar)\n- Leg curl: 3 sets
+  x 10-12 (Start 42 kg)\n- Calf raise: 3 sets x 12-15\n- Trunk circuit: 2
+ -3 rounds\n\nRight pinky off every handle. Use straps on pulls. Stop if 
+ the finger throbs\, swells or hurts.\nOpen the Training app to log sets:
+  https://thabzi.github.io/training-tracker/
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT90M
+DESCRIPTION:Gym today: Lower A. Eat your pre-gym snack (about 22 g protei
+ n) now. Session: Leg press\, Smith squat\, Leg curl\, Calf raise.
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Gym in 15 minutes: Lower A. Pinky off every handle.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-3@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20261229T170000
+DTEND:20261229T180000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Gym 17:00 - Chest + Back
+DESCRIPTION:Today: Chest + Back\n- Machine chest press: 3-4 sets x 10-12 
+ (Start 24 kg. Pinky off the handle)\n- Chest-supported row: 3-4 sets x 1
+ 0-12 (Use a strap on the right hand)\n- Incline press: 3 sets x 10-12 (D
+ umbbell start 8 kg per hand\, neutral grip)\n- Lat pulldown: 3 sets x 10
+ -12 (Use straps\, pinky off)\n- Cable or pec-deck fly: 3 sets x 12-15 (A
+ im for 7-8 kg per side. Strap loop\, no pinky grip)\n- Lateral raise: 2-
+ 3 sets x 12-15 (4-6 kg. Thumb and three fingers\, pinky stays in the spl
+ int)\n- Triceps pushdown: 2-3 sets x 12-15 (Rope or wrist cuff\, pinky o
+ ff)\n- Trunk circuit: 2 rounds\n\nRight pinky off every handle. Use stra
+ ps on pulls. Stop if the finger throbs\, swells or hurts.\nOpen the Trai
+ ning app to log sets: https://thabzi.github.io/training-tracker/
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT90M
+DESCRIPTION:Gym today: Chest + Back. Eat your pre-gym snack (about 22 g p
+ rotein) now. Session: Machine chest press\, Chest-supported row\, Inclin
+ e press\, Lat pulldown\, Cable or pec-deck fly\, Lateral raise\, Triceps
+  pushdown.
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Gym in 15 minutes: Chest + Back. Pinky off every handle.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-4@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20261231T170000
+DTEND:20261231T180000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Gym 17:00 - Lower B
+DESCRIPTION:Today: Lower B\n- Romanian deadlift: 3-4 sets x 8-10 (Light. 
+ Hooks or straps)\n- Hip thrust: 3-4 sets x 8-12\n- Leg press (feet high)
+ : 3 sets x 10-12 (Feet high and wide)\n- Lying leg curl: 3 sets x 10-12\
+ n- Back extension: 2-3 sets x 12-15 (Arms crossed on chest)\n- Trunk cir
+ cuit: 2-3 rounds\n\nRight pinky off every handle. Use straps on pulls. S
+ top if the finger throbs\, swells or hurts.\nOpen the Training app to lo
+ g sets: https://thabzi.github.io/training-tracker/
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT90M
+DESCRIPTION:Gym today: Lower B. Eat your pre-gym snack (about 22 g protei
+ n) now. Session: Romanian deadlift\, Hip thrust\, Leg press (feet high)\
+ , Lying leg curl\, Back extension.
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Gym in 15 minutes: Lower B. Pinky off every handle.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-5@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20270101T170000
+DTEND:20270101T180000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Gym 17:00 - Chest + Back
+DESCRIPTION:Today: Chest + Back\n- Machine chest press (Fri): 3-4 sets x 
+ 10-12 (Or Smith incline press. Pinky off)\n- Machine row: 3-4 sets x 10-
+ 12 (Different handle position. Straps)\n- Neutral-grip lat pulldown: 3 s
+ ets x 10-12 (Straps)\n- Push-up (fists or plates): 3 sets\, to 2 short o
+ f failure (Never on the splinted finger)\n- Cable row: 2-3 sets x 12-15 
+ (Strap on the right hand)\n- Lateral raise (Fri): 2-3 sets x 12-15 (4-6 
+ kg)\n- Triceps pushdown (Fri): 2-3 sets x 12-15 (Rope or wrist cuff)\n- 
+ Trunk circuit: 2 rounds\n\nRight pinky off every handle. Use straps on p
+ ulls. Stop if the finger throbs\, swells or hurts.\nOpen the Training ap
+ p to log sets: https://thabzi.github.io/training-tracker/
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT90M
+DESCRIPTION:Gym today: Chest + Back. Eat your pre-gym snack (about 22 g p
+ rotein) now. Session: Machine chest press (Fri)\, Machine row\, Neutral-
+ grip lat pulldown\, Push-up (fists or plates)\, Cable row\, Lateral rais
+ e (Fri)\, Triceps pushdown (Fri).
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Gym in 15 minutes: Chest + Back. Pinky off every handle.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-6@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20261230T170000
+DTEND:20261230T173000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Easy cardio 30 min
+DESCRIPTION:Easy cardio 30 minutes: bike\, incline walk or run-walk inter
+ vals. Do not grip rails or handles with the right pinky. 8\,000-10\,000 
+ steps today.\nLog it in the Training app: https://thabzi.github.io/train
+ ing-tracker/
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Easy cardio 30 minutes today (bike\, incline walk or run-walk
+ ). Pinky off the handles.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-7@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20270102T170000
+DTEND:20270102T173000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Easy cardio 30 min
+DESCRIPTION:Easy cardio 30 minutes: bike\, incline walk or run-walk inter
+ vals. Do not grip rails or handles with the right pinky. 8\,000-10\,000 
+ steps today.\nLog it in the Training app: https://thabzi.github.io/train
+ ing-tracker/
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Easy cardio 30 minutes today (bike\, incline walk or run-walk
+ ). Pinky off the handles.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-8@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20261227T100000
+DTEND:20261227T103000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Rest day
+DESCRIPTION:Rest day: walk\, drink 2 litres of water\, hit your protein. 
+ No lifting.
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0S
+DESCRIPTION:Rest day: walk\, drink 2 litres of water\, hit your protein. 
+ No lifting.
+END:VALARM
+END:VEVENT
+END:VCALENDAR
