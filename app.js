@@ -104,7 +104,10 @@
   function historyHtml() {
     const ws = data.workouts.slice().sort((a, b) => b.date.localeCompare(a.date));
     const sum = (w) => w.cardio ? `${w.cardio.type} ${w.cardio.minutes || "?"} min` : (w.exercises || []).filter((e) => (e.sets && e.sets.length) || e.rounds).map((e) => e.rounds ? e.name + " " + e.rounds + "r" : e.name).join(", ");
-    return `<div class="card"><div class="exname">Export</div>
+    return `<div class="card"><div class="exname">Daily reminders</div>
+      <p class="hint">Adds your weigh-in, gym sessions (alerts 90 and 15 minutes before 17:00), cardio and rest days to the iPhone Calendar. Tap the link, then Add All.</p>
+      <a class="ghost lnk" href="reminders.ics">Add reminders to Calendar</a></div>
+      <div class="card"><div class="exname">Export</div>
       <p class="hint">Copy and paste these into a message to me, or save the backup file.</p>
       <div class="row"><button class="ghost" id="expW">Workouts CSV</button><button class="ghost" id="expG">Weights CSV</button></div>
       <div class="row"><button class="ghost" id="expB">Backup (JSON)</button><button class="ghost" id="impB">Restore backup</button></div>

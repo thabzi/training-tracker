@@ -42,3 +42,4 @@ textarea { resize: vertical; }
   .ghost { color: #8fc7ea; border-color: #3d6f8c; } .tab.on { color: #8fc7ea; box-shadow: inset 0 3px 0 #8fc7ea; }
   .exname { color: #8fc7ea; } .warn { background: #2a1614; } #chart { background: #121a20; }
 }
+.lnk { display: block; text-align: center; text-decoration: none; margin-top: 8px; font-weight: 600; }
