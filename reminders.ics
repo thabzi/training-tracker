@@ -7,8 +7,8 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:training-1@thabzi.github.io
 DTSTAMP:20261230T120000Z
-DTSTART:20261230T084500
-DTEND:20261230T085000
+DTSTART:20261230T072000
+DTEND:20261230T072500
 RRULE:FREQ=DAILY
 SUMMARY:Weigh in
 DESCRIPTION:Weigh in: first thing\, after the bathroom\, before eating or
@@ -202,6 +202,32 @@ ACTION:DISPLAY
 TRIGGER:PT0S
 DESCRIPTION:Rest day: walk\, drink 2 litres of water\, hit your protein. 
  No lifting.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:training-9@thabzi.github.io
+DTSTAMP:20261230T120000Z
+DTSTART:20261230T073000
+DTEND:20261230T080000
+RRULE:FREQ=DAILY
+SUMMARY:Morning walk 20-30 min
+DESCRIPTION:Morning walk 20-30 minutes at an easy pace. Warm lemon water 
+ first. Pinky stays in the splint\, no gripping. Counts toward your 8\,00
+ 0-10\,000 steps.\nLog steps and cardio in the Training app: https://thab
+ zi.github.io/training-tracker/
+URL:https://thabzi.github.io/training-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0S
+DESCRIPTION:Morning walk 20-30 minutes at an easy pace. Warm lemon water 
+ first. Pinky stays in the splint\, no gripping. Counts toward your 8\,00
+ 0-10\,000 steps.
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Walk in 10 minutes. Weigh in first\, then warm lemon water.
 END:VALARM
 END:VEVENT
 END:VCALENDAR
