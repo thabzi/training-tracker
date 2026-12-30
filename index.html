@@ -12,19 +12,17 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
-<title>Training Tracker</title>
+<title>Training</title>
 </head>
 <body>
-<header class="top">
-  <h1>Training</h1>
-  <div class="timer"><span id="timerLabel">Rest timer</span>
-    <button data-rest="90">90s</button><button data-rest="120">2m</button><button id="timerStop" hidden>Stop</button></div>
-</header>
-<main id="main"></main>
-<nav class="tabs">
-  <button class="tab on" data-tab="train">Train</button>
-  <button class="tab" data-tab="weight">Weight</button>
-  <button class="tab" data-tab="history">History</button>
+<div id="app"></div>
+<div id="rest" class="rest" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<nav id="tabs" class="tabs" aria-label="Main">
+  <button class="tab on" data-action="tab" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Today</span></button>
+  <button class="tab" data-action="tab" data-tab="weight"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 10l2-2.5"/></svg><span>Weight</span></button>
+  <button class="tab" data-action="tab" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Progress</span></button>
+  <button class="tab" data-action="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
 </nav>
 <script src="logic.js"></script>
 <script src="plan.js"></script>
