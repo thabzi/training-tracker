@@ -1,5 +1,5 @@
-const CACHE = "training-v4";
-const FILES = ["./", "index.html", "style.css", "logic.js", "plan.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "training-v5";
+const FILES = ["./", "index.html", "style.css", "logic.js", "plan.js", "sync.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   // Cache each file on its own so one missing file (for example an icon) does not break the install.
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(FILES.map((f) => c.add(f)))).then(() => self.skipWaiting()));

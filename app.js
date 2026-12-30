@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const L = window.Logic, PLAN = window.PLAN;
+  const L = window.Logic, PLAN = window.PLAN, Sync = window.Sync;
   const KEY = "wlp.v1", DRAFT = "wlp.draft.v2";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -19,7 +19,7 @@
   let data = { workouts: [], weights: [], checks: {} };
   try { data = Object.assign(data, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   if (!data.checks) data.checks = {};
-  const save = () => localStorage.setItem(KEY, JSON.stringify(data));
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(data)); scheduleSync(); };
 
   const state = { tab: "today", view: "home", ex: 0, dayKey: PLAN.schedule[new Date().getDay()] };
   let draft = null, wLock = null;
@@ -97,7 +97,7 @@
       const n = (w.exercises || []).reduce((a, e) => a + (e.sets ? e.sets.length : 0), 0);
       sub = w.cardio ? `Done: ${esc(w.cardio.type)}, ${esc(w.cardio.minutes)} min.` : `Done: ${n} sets logged. Nice work.`;
     }
-    let h = `<div class="eyebrow">${hello}</div><h1>${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</h1><div class="gap"></div>
+    let h = `<div class="eyebrow">${hello}</div><h1>${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</h1><div class="gap"></div>${syncChip()}
       <div class="hero"><div class="eyebrow">Week ${wkNum()} &middot; ${esc(day.title.split(":")[0])}</div><h1>${esc(dayTitle(state.dayKey))}</h1><p>${sub}</p>${cta}
       <select data-change="day" aria-label="Choose a different session">${opts}</select></div>`;
     h += `<div class="card"><div class="row between"><h2>This week</h2><span class="small mut">${data.workouts.filter((w) => w.date >= weekStartYmd()).length} sessions</span></div>${weekStrip()}</div>`;
@@ -239,7 +239,7 @@
   function moreView() {
     const ws = data.workouts.slice().sort((a, b) => b.date.localeCompare(a.date));
     const sum = (w) => w.cardio ? `${w.cardio.type} ${w.cardio.minutes || "?"} min` : (w.exercises || []).filter((e) => (e.sets && e.sets.length) || e.rounds).map((e) => e.name).join(", ");
-    return `<h1>More</h1><div class="gap"></div>
+    return `<h1>More</h1><div class="gap"></div>${syncCard()}
       <div class="card"><h2>Daily reminders</h2><p class="small mut">Weigh-in, morning walk, gym sessions (alerts 90 and 15 minutes before 17:00), cardio and rest days in your iPhone Calendar. Tap, then Add All.</p>
         <a class="btn ghost" href="reminders.ics">Add reminders to Calendar</a></div>
       <div class="card"><h2>Right pinky rules</h2><p class="small">${esc(PLAN.banner)}</p></div>
@@ -381,10 +381,82 @@
         break;
       }
       case "copy": { const box = $("#exportBox"); box.select(); try { navigator.clipboard.writeText(box.value); toast("Copied."); } catch (er) { document.execCommand("copy"); toast("Copied."); } break; }
+      case "sync-connect": {
+        const c = { owner: $("#sOwner").value.trim(), repo: $("#sRepo").value.trim(), token: $("#sToken").value.trim(), branch: "main" };
+        if (!c.owner || !c.repo || !c.token) { toast("Fill in all three boxes."); break; }
+        toast("Connecting...");
+        Sync.test(c).then(() => { Sync.setCfg(c); localStorage.setItem("wlp.dirty", "1"); return runSync(true); }).then(() => render()).catch((er) => toast(er.message || "Could not connect."));
+        break;
+      }
+      case "sync-now": runSync(true); break;
+      case "sync-pull":
+        Sync.pull(Sync.cfg()).then((remote) => {
+          if (!remote) { toast("Nothing in GitHub yet."); return; }
+          data = L.mergeData(data, remote); save(); toast("Pulled and merged."); render();
+        }).catch((er) => toast(er.message || "Could not pull."));
+        break;
+      case "sync-off": if (confirm("Disconnect and forget the token on this phone?")) { Sync.setCfg(null); localStorage.removeItem("wlp.dirty"); sync.status = "idle"; render(); } break;
       case "rest-add": timer.end += 15000; tick(); break;
       case "rest-stop": stopRest(); break;
     }
   });
+  // ---------- GitHub sync
+  const sync = { status: "idle", msg: "", timer: null, busy: false, rev: 0 };
+  const syncAt = () => localStorage.getItem("wlp.sync.at");
+  const hhmm = (ms) => new Date(+ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  function syncChip() {
+    const c = Sync.cfg();
+    let cls = "off", txt = "Sync off. Tap to set up";
+    if (c) {
+      if (sync.status === "error") { cls = "bad"; txt = "Sync failed. Tap for details"; }
+      else if (localStorage.getItem("wlp.dirty") === "1") { cls = "wait"; txt = "Waiting to sync"; }
+      else if (syncAt()) { cls = "ok"; txt = "Synced " + hhmm(syncAt()); }
+      else { cls = "ok"; txt = "Connected"; }
+    }
+    return `<button class="syncchip ${cls}" data-action="tab" data-tab="more"><i></i>${esc(txt)}</button>`;
+  }
+  function syncCard() {
+    const c = Sync.cfg();
+    if (!c) {
+      return `<div class="card"><h2>Sync with GitHub</h2><p class="small mut">Saves your logs to your private <b>training-data</b> repository so your progress can be checked. Create a token limited to that repository (Contents: read and write), then paste it here once.</p>
+        <input class="box2" id="sOwner" value="thabzi" autocapitalize="off" autocomplete="off" style="margin-bottom:8px" aria-label="GitHub username">
+        <input class="box2" id="sRepo" value="training-data" autocapitalize="off" autocomplete="off" style="margin-bottom:8px" aria-label="Repository">
+        <input class="box2" id="sToken" type="password" placeholder="Paste token" autocomplete="off" style="margin-bottom:10px" aria-label="Token">
+        <button class="btn primary" data-action="sync-connect">Connect and sync</button></div>`;
+    }
+    const state2 = sync.status === "error" ? `<span style="color:var(--red)">${esc(sync.msg)}</span>` : syncAt() ? "last synced " + esc(new Date(+syncAt()).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) : "not synced yet";
+    return `<div class="card"><h2>Sync with GitHub</h2><p class="small mut">${esc(c.owner)}/${esc(c.repo)} &middot; ${state2}</p>
+      <div class="row" style="flex-wrap:wrap"><button class="btn primary small" data-action="sync-now">Sync now</button><button class="btn ghost small" data-action="sync-pull">Pull from GitHub</button><button class="btn ghost small" data-action="sync-off">Disconnect</button></div></div>`;
+  }
+  function syncFiles() {
+    return [["data/backup.json", JSON.stringify(data)], ["data/workouts.csv", L.workoutsCsv(data.workouts)], ["data/weights.csv", L.weightsCsv(data.weights)], ["data/progress.md", L.progressMarkdown(data, today())]];
+  }
+  function scheduleSync() {
+    if (!Sync || !Sync.cfg()) return;
+    sync.rev++; localStorage.setItem("wlp.dirty", "1");
+    clearTimeout(sync.timer); sync.timer = setTimeout(() => runSync(false), 2500);
+  }
+  async function runSync(manual) {
+    const c = Sync.cfg();
+    if (!c || sync.busy) return;
+    if (navigator.onLine === false) { sync.status = "wait"; refreshSyncUI(); return; }
+    sync.busy = true;
+    const rev = sync.rev;
+    try {
+      await Sync.push(c, syncFiles());
+      localStorage.setItem("wlp.sync.at", String(Date.now()));
+      if (rev === sync.rev) localStorage.removeItem("wlp.dirty"); else { clearTimeout(sync.timer); sync.timer = setTimeout(() => runSync(false), 1500); }
+      sync.status = "ok"; sync.msg = "";
+      if (manual) toast("Synced to GitHub.");
+    } catch (e) {
+      sync.status = "error"; sync.msg = e && e.message ? e.message : "Sync failed";
+      if (manual) toast(sync.msg);
+    }
+    sync.busy = false; refreshSyncUI();
+  }
+  function refreshSyncUI() { if (state.tab === "more" || (state.tab === "today" && state.view === "home")) render(); }
+  window.addEventListener("online", () => { if (localStorage.getItem("wlp.dirty") === "1") scheduleSync(); });
+
   function firstOpen() {
     if (!draft) return 0;
     const i = draft.exercises.findIndex((e) => (e.sets ? e.sets.some((s) => !s.done) : e.count === 0));
@@ -393,4 +465,5 @@
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
   render();
+  if (Sync.cfg() && localStorage.getItem("wlp.dirty") === "1") scheduleSync();
 })();
